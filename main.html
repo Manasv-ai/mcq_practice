@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IKS Question Bank — MCQ Practice</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500&display=swap');
+
+  :root {
+    --saffron: #E8611A;
+    --saffron-light: #FFF0E8;
+    --deep: #1A1410;
+    --mid: #5C4A3A;
+    --light: #F7F2ED;
+    --white: #FFFFFF;
+    --green: #2D7A4F;
+    --green-light: #E8F5EE;
+    --red: #C0392B;
+    --red-light: #FDECEA;
+    --border: #E2D9D0;
+    --shadow: 0 2px 16px rgba(26,20,16,0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--light);
+    color: var(--deep);
+    min-height: 100vh;
+  }
+
+  /* ── Header ── */
+  header {
+    background: var(--deep);
+    color: var(--white);
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 3px solid var(--saffron);
+  }
+
+  .brand {
+    font-family: 'Sora', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    letter-spacing: -0.3px;
+  }
+
+  .brand span { color: var(--saffron); }
+
+  .header-stats {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    font-size: 13px;
+    color: #B8A89A;
+  }
+
+  .header-stats strong { color: var(--white); }
+
+  /* ── Screens ── */
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* ── Start Screen ── */
+  #start-screen {
+    max-width: 640px;
+    margin: 60px auto;
+    padding: 0 20px;
+    text-align: center;
+  }
+
+  .mandala {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 24px;
+  }
+
+  .mandala svg { width: 100%; height: 100%; }
+
+  h1 {
+    font-family: 'Sora', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--deep);
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+    margin-bottom: 10px;
+  }
+
+  h1 span { color: var(--saffron); }
+
+  .subtitle {
+    color: var(--mid);
+    font-size: 15px;
+    margin-bottom: 36px;
+  }
+
+  .mode-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+
+  .mode-card {
+    background: var(--white);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 16px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    text-align: left;
+  }
+
+  .mode-card:hover {
+    border-color: var(--saffron);
+    background: var(--saffron-light);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+  }
+
+  .mode-card.selected {
+    border-color: var(--saffron);
+    background: var(--saffron-light);
+  }
+
+  .mode-icon { font-size: 26px; margin-bottom: 8px; }
+
+  .mode-name {
+    font-family: 'Sora', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+
+  .mode-desc { font-size: 12px; color: var(--mid); }
+
+  .count-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .count-label { font-size: 14px; color: var(--mid); }
+
+  .count-btns { display: flex; gap: 6px; }
+
+  .count-btn {
+    border: 2px solid var(--border);
+    background: var(--white);
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.14s;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .count-btn:hover, .count-btn.active {
+    border-color: var(--saffron);
+    background: var(--saffron);
+    color: var(--white);
+  }
+
+  .start-btn {
+    background: var(--saffron);
+    color: var(--white);
+    border: none;
+    border-radius: 12px;
+    padding: 16px 48px;
+    font-family: 'Sora', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s;
+    letter-spacing: 0.2px;
+  }
+
+  .start-btn:hover { background: #C9521A; transform: translateY(-1px); box-shadow: 0 4px 20px rgba(232,97,26,0.3); }
+
+  /* ── Quiz Screen ── */
+  #quiz-screen {
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 28px 20px 60px;
+  }
+
+  .progress-area {
+    margin-bottom: 24px;
+  }
+
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: var(--mid);
+  }
+
+  .q-num {
+    font-family: 'Sora', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--deep);
+  }
+
+  .progress-bar {
+    height: 6px;
+    background: var(--border);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--saffron);
+    border-radius: 99px;
+    transition: width 0.3s ease;
+  }
+
+  .question-card {
+    background: var(--white);
+    border-radius: 18px;
+    padding: 32px 28px 28px;
+    box-shadow: var(--shadow);
+    margin-bottom: 16px;
+  }
+
+  .q-badge {
+    display: inline-block;
+    background: var(--saffron-light);
+    color: var(--saffron);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 99px;
+    margin-bottom: 14px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .q-text {
+    font-family: 'Sora', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.5;
+    color: var(--deep);
+    margin-bottom: 24px;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .option {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--light);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    text-align: left;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: var(--deep);
+    width: 100%;
+  }
+
+  .option:hover:not(.disabled) {
+    border-color: var(--saffron);
+    background: var(--saffron-light);
+  }
+
+  .option.correct {
+    border-color: var(--green);
+    background: var(--green-light);
+    color: var(--green);
+  }
+
+  .option.wrong {
+    border-color: var(--red);
+    background: var(--red-light);
+    color: var(--red);
+  }
+
+  .option.disabled { cursor: default; }
+
+  .opt-letter {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    border: 2px solid var(--border);
+    background: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Sora', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+    transition: all 0.15s;
+  }
+
+  .option:hover:not(.disabled) .opt-letter {
+    background: var(--saffron);
+    border-color: var(--saffron);
+    color: var(--white);
+  }
+
+  .option.correct .opt-letter {
+    background: var(--green);
+    border-color: var(--green);
+    color: var(--white);
+  }
+
+  .option.wrong .opt-letter {
+    background: var(--red);
+    border-color: var(--red);
+    color: var(--white);
+  }
+
+  .feedback-box {
+    margin-top: 16px;
+    padding: 14px 18px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    display: none;
+  }
+
+  .feedback-box.show { display: block; }
+  .feedback-box.correct { background: var(--green-light); color: var(--green); border-left: 4px solid var(--green); }
+  .feedback-box.wrong { background: var(--red-light); color: var(--red); border-left: 4px solid var(--red); }
+
+  .action-row {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .btn {
+    border-radius: 10px;
+    padding: 12px 28px;
+    font-family: 'Sora', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.15s;
+  }
+
+  .btn-primary {
+    background: var(--saffron);
+    color: var(--white);
+  }
+
+  .btn-primary:hover { background: #C9521A; }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--mid);
+    border: 2px solid var(--border);
+  }
+
+  .btn-outline:hover { border-color: var(--saffron); color: var(--saffron); }
+
+  .skip-link {
+    background: none;
+    border: none;
+    color: var(--mid);
+    font-size: 13px;
+    cursor: pointer;
+    text-decoration: underline;
+    font-family: 'Inter', sans-serif;
+    padding: 4px;
+  }
+
+  .skip-link:hover { color: var(--saffron); }
+
+  /* ── Results Screen ── */
+  #results-screen {
+    max-width: 640px;
+    margin: 40px auto;
+    padding: 0 20px 60px;
+    text-align: center;
+  }
+
+  .result-ring {
+    width: 140px;
+    height: 140px;
+    margin: 0 auto 28px;
+    position: relative;
+  }
+
+  .result-ring svg { transform: rotate(-90deg); }
+
+  .ring-label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+  }
+
+  .ring-pct {
+    font-family: 'Sora', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--deep);
+    display: block;
+    line-height: 1;
+  }
+
+  .ring-sub { font-size: 11px; color: var(--mid); }
+
+  .result-title {
+    font-family: 'Sora', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .result-msg { color: var(--mid); font-size: 15px; margin-bottom: 32px; }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+
+  .stat-box {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 18px 10px;
+    box-shadow: var(--shadow);
+  }
+
+  .stat-num {
+    font-family: 'Sora', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    display: block;
+  }
+
+  .stat-lbl { font-size: 12px; color: var(--mid); }
+  .stat-correct .stat-num { color: var(--green); }
+  .stat-wrong .stat-num { color: var(--red); }
+  .stat-skip .stat-num { color: var(--saffron); }
+
+  .result-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+  .review-section {
+    margin-top: 40px;
+    text-align: left;
+  }
+
+  .review-title {
+    font-family: 'Sora', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--border);
+  }
+
+  .review-item {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+    border-left: 4px solid var(--border);
+  }
+
+  .review-item.r-correct { border-color: var(--green); }
+  .review-item.r-wrong { border-color: var(--red); }
+  .review-item.r-skip { border-color: var(--saffron); }
+
+  .review-q { font-weight: 500; font-size: 14px; margin-bottom: 8px; }
+
+  .review-ans {
+    font-size: 13px;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .ans-correct { color: var(--green); }
+  .ans-wrong { color: var(--red); }
+  .ans-skip { color: var(--mid); font-style: italic; }
+
+  @media (max-width: 500px) {
+    .mode-cards { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: repeat(3, 1fr); }
+    .q-text { font-size: 15px; }
+    h1 { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">IKS <span>·</span> Practice</div>
+  <div class="header-stats" id="header-stats" style="display:none">
+    Score: <strong id="hdr-score">0</strong> &nbsp;|&nbsp;
+    Q <strong id="hdr-q">1</strong> of <strong id="hdr-total">—</strong>
+  </div>
+</header>
+
+<!-- START SCREEN -->
+<div id="start-screen" class="screen active">
+  <div class="mandala">
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="50" cy="50" r="45" fill="none" stroke="#E8611A" stroke-width="2"/>
+      <circle cx="50" cy="50" r="32" fill="none" stroke="#E8611A" stroke-width="1.5" stroke-dasharray="5 3"/>
+      <circle cx="50" cy="50" r="18" fill="#FFF0E8" stroke="#E8611A" stroke-width="2"/>
+      <circle cx="50" cy="50" r="8" fill="#E8611A"/>
+      <g stroke="#E8611A" stroke-width="1.5">
+        <line x1="50" y1="5" x2="50" y2="18"/>
+        <line x1="50" y1="82" x2="50" y2="95"/>
+        <line x1="5" y1="50" x2="18" y2="50"/>
+        <line x1="82" y1="50" x2="95" y2="50"/>
+        <line x1="18" y1="18" x2="27" y2="27"/>
+        <line x1="73" y1="73" x2="82" y2="82"/>
+        <line x1="82" y1="18" x2="73" y2="27"/>
+        <line x1="18" y1="82" x2="27" y2="73"/>
+      </g>
+      <g fill="#E8611A" opacity="0.4">
+        <circle cx="50" cy="5" r="3"/>
+        <circle cx="50" cy="95" r="3"/>
+        <circle cx="5" cy="50" r="3"/>
+        <circle cx="95" cy="50" r="3"/>
+        <circle cx="18" cy="18" r="2"/>
+        <circle cx="82" cy="82" r="2"/>
+        <circle cx="82" cy="18" r="2"/>
+        <circle cx="18" cy="82" r="2"/>
+      </g>
+    </svg>
+  </div>
+
+  <h1>Indian Knowledge<br><span>System Quiz</span></h1>
+  <p class="subtitle">115 questions across Vedas, Mathematics, Astronomy, Architecture & more</p>
+
+  <div class="mode-cards">
+    <div class="mode-card selected" data-mode="practice" onclick="selectMode(this)">
+      <div class="mode-icon">📖</div>
+      <div class="mode-name">Practice Mode</div>
+      <div class="mode-desc">See answers after each question with explanations</div>
+    </div>
+    <div class="mode-card" data-mode="exam" onclick="selectMode(this)">
+      <div class="mode-icon">⏱</div>
+      <div class="mode-name">Exam Mode</div>
+      <div class="mode-desc">All answers revealed only at the end</div>
+    </div>
+    <div class="mode-card" data-mode="random" onclick="selectMode(this)">
+      <div class="mode-icon">🔀</div>
+      <div class="mode-name">Random Mode</div>
+      <div class="mode-desc">Questions in a random shuffled order</div>
+    </div>
+    <div class="mode-card" data-mode="review" onclick="selectMode(this)">
+      <div class="mode-icon">❌</div>
+      <div class="mode-name">Weak Areas</div>
+      <div class="mode-desc">Retry questions you got wrong last time</div>
+    </div>
+  </div>
+
+  <div class="count-row">
+    <span class="count-label">Questions:</span>
+    <div class="count-btns">
+      <button class="count-btn" onclick="setCount(10, this)">10</button>
+      <button class="count-btn" onclick="setCount(25, this)">25</button>
+      <button class="count-btn" onclick="setCount(50, this)">50</button>
+      <button class="count-btn active" onclick="setCount(115, this)">All</button>
+    </div>
+  </div>
+
+  <button class="start-btn" onclick="startQuiz()">Begin Practice →</button>
+</div>
+
+<!-- QUIZ SCREEN -->
+<div id="quiz-screen" class="screen">
+  <div class="progress-area">
+    <div class="progress-meta">
+      <span class="q-num" id="q-counter">Question 1 of 115</span>
+      <span id="score-live">Score: 0</span>
+    </div>
+    <div class="progress-bar">
+      <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+    </div>
+  </div>
+
+  <div class="question-card">
+    <span class="q-badge" id="q-badge">Q1</span>
+    <div class="q-text" id="q-text">Loading question…</div>
+    <div class="options" id="options-container"></div>
+    <div class="feedback-box" id="feedback-box"></div>
+  </div>
+
+  <div class="action-row">
+    <button class="skip-link" onclick="skipQuestion()">Skip →</button>
+    <button class="btn btn-primary" id="next-btn" onclick="nextQuestion()" style="display:none">Next Question →</button>
+    <button class="btn btn-outline" onclick="endQuiz()">End & Review</button>
+  </div>
+</div>
+
+<!-- RESULTS SCREEN -->
+<div id="results-screen" class="screen">
+  <div class="result-ring">
+    <svg width="140" height="140" viewBox="0 0 140 140">
+      <circle cx="70" cy="70" r="60" fill="none" stroke="#E2D9D0" stroke-width="12"/>
+      <circle cx="70" cy="70" r="60" fill="none" stroke="#E8611A" stroke-width="12"
+        stroke-linecap="round" id="ring-arc" stroke-dasharray="0 377"/>
+    </svg>
+    <div class="ring-label">
+      <span class="ring-pct" id="ring-pct">0%</span>
+      <span class="ring-sub">Score</span>
+    </div>
+  </div>
+
+  <h2 class="result-title" id="result-emoji">Well done!</h2>
+  <p class="result-msg" id="result-msg">Here's how you performed</p>
+
+  <div class="stats-grid">
+    <div class="stat-box stat-correct">
+      <span class="stat-num" id="res-correct">0</span>
+      <span class="stat-lbl">Correct</span>
+    </div>
+    <div class="stat-box stat-wrong">
+      <span class="stat-num" id="res-wrong">0</span>
+      <span class="stat-lbl">Wrong</span>
+    </div>
+    <div class="stat-box stat-skip">
+      <span class="stat-num" id="res-skip">0</span>
+      <span class="stat-lbl">Skipped</span>
+    </div>
+  </div>
+
+  <div class="result-actions">
+    <button class="btn btn-primary" onclick="startQuiz()">Try Again</button>
+    <button class="btn btn-outline" onclick="goHome()">Change Mode</button>
+  </div>
+
+  <div class="review-section" id="review-section"></div>
+</div>
+
+<script>
+const ALL_QUESTIONS = [{"id":1,"question":"Damascus blade was manufactured from","options":["Indian Iron","Indian gold","Copper","Wootz Steel"],"answer":4},{"id":2,"question":"Indian Knowledge System covers the knowledge acquired from","options":["2000 years","5000 years","8000 years","13000 years"],"answer":3},{"id":3,"question":"The literary form of IKS covers","options":["Sanatan Dharma","Other dharmic tradition","Regional traditions in major languages","All of these"],"answer":2},{"id":4,"question":"Puranas contain a rich deposition of","options":["Stories and anecdotes","Prehistoric events","Practices for living","All of these"],"answer":2},{"id":5,"question":"Vedangas are","options":["Specific instructions to understand the exact meaning and intent of the Vedas","teaching how to perform yajnas","not additions to vedic knowledge","Additions to Vedic Knowledge"],"answer":1},{"id":6,"question":"During the Puranic age, India was popularly called ………………….","options":["Bharata","Bharata Varsha","Hindustan","None of the above"],"answer":2},{"id":7,"question":"Nitishastra deals with","options":["Ethics and morality","Public Administration","Taxes collection","Aesthetics"],"answer":2},{"id":8,"question":"In a yajna hotra gana","options":["Invokes intended devatas","Performs the rituals","Sing the relavent mantras from samaveda","Supervises the rituals"],"answer":1},{"id":9,"question":"Aranyakas explain the","options":["Meaning of the mantra","Construction of dias while","Rituals while","Philosophical approach while discussing a yajna"],"answer":4},{"id":10,"question":"Upanishads provide","options":["Spiritual and philosophical insights into life","Act as fountainhead of knowledge and wisdom","Architectures of alters","Materials of Yajnas"],"answer":1},{"id":11,"question":"There are six vedangas and shiksha is one of them. It teaches the","options":["Phonetics","Grammar","Etymology","All of the above"],"answer":4},{"id":12,"question":"Moksha is defined as","options":["Eternal happiness","Total absence of suffering","Both a & b","Neither a and b"],"answer":3},{"id":13,"question":"Niruktas are part of vedangas, they refer to","options":["Phonetics","Grammar","Etymology","All of the above"],"answer":3},{"id":14,"question":"Syllables, padas, and meters are part of","options":["Chandas","Shiksha","Grammar","Kalpa"],"answer":1},{"id":15,"question":"Yama in Nyaya darshana means practicing of","options":["Ahimsa","Meditation","Breath control","None of the Above"],"answer":1},{"id":16,"question":"Vaisheshika darshana contains the concept of","options":["Anu, paramanu, molecule, and atomic particles","Only Anu","Only Paramanu","Only atomic particles"],"answer":1},{"id":17,"question":"The Advaita concept includes","options":["Nirguna Brahma (Attribute less god)","Avidya (Ignorance)","Mayavada (Non-permanent)","All of the above"],"answer":4},{"id":18,"question":"Indian Knowledge System was adversely affected by","options":["Portuguese","French","Dutch","English"],"answer":4},{"id":19,"question":"Indian knowledge system covers","options":["Thailand, Indonesia, Burma","Pakistan, Afghanistan, Baluchistan","Himalayas to Srilanka","All of  these"],"answer":4},{"id":20,"question":"IKS refers to knowledge such as dated up to","options":["300 BC (Buddhist era)","200 BC (Jain era)","600 AD (Muslim advent)","1600 AD (western knowledge system)"],"answer":3},{"id":21,"question":"Darshanas are Philosophical thinking relating","options":["Brahman or God","An In individual (jiva)","The Universe","All the three"],"answer":4},{"id":22,"question":"Chaturdasha vidyasthana  refers  to","options":["Pictorial representation of ancient literature","A pie chart of ancient literature","A graphical picture of the sky from 3000-8000BC","An imaginary collection of Vedas"],"answer":4},{"id":23,"question":"According to Charvakas the Vedas","options":["are not the source of the knowledge","are the source of knowledge","sometimes the source of knowledge and source times confusing","are deceitful"],"answer":1},{"id":24,"question":"Vedangas contain ----  disciplines such as Shiksha, Vyakarana, etc.","options":["3","5","6","None of the above"],"answer":3},{"id":25,"question":"Darshana refers to","options":["Purva mimansa","Uttara mimansa","Both a and b","None of a and b"],"answer":3},{"id":26,"question":"Indian knowledge is transmitted using","options":["Hindi","Sanskrit","Tamil","None of the above"],"answer":2},{"id":27,"question":"In a yajna,  Udgtra gana","options":["Invokes intended devatas","Performs the rituals","Sing the relevant mantras from samaveda","Supervise the rituals"],"answer":3},{"id":28,"question":"Samaveda contains mainly","options":["Mantras","Suktas","Rituals","All of the above"],"answer":1},{"id":29,"question":"Chandas refers to the","options":["Arrangements of letters in a shloka","Arrangements of words in a shloka","Arrangement of lines in a shloka","All of the above"],"answer":4},{"id":30,"question":"Pippalada and Shounakiya are the two shakhas of","options":["Rugveda","Yajurveda","Samaveda","Atharvana Veda"],"answer":4},{"id":31,"question":"Early references to celestial observations are found in the …………………..","options":["Atharvana","Samaveda","Yajurveda","Rigveda"],"answer":4},{"id":32,"question":"Ashtanga yoga helps in reducing","options":["Stress","Diabetes","Psoriasis","Heart problem"],"answer":1},{"id":33,"question":"Kalpa is part of vedas known as Vedanga. It refers to","options":["Practices - manuals","Correct rules","Norms","None of the above"],"answer":1},{"id":34,"question":"Niyama is practicing","options":["Swadhyaya (scriptures)","Positive Rules","Aasans","All of these"],"answer":2},{"id":35,"question":"Indian Wootz steel does not contain","options":["Nickel","Zinc","Chromium","None of the above"],"answer":4},{"id":36,"question":"Which of the following metals was introduced to the world by India?","options":["Iron","Gold","Zinc","Mercury"],"answer":3},{"id":37,"question":"India's historic zinc mining activities were especially associated with ………","options":["Lohar","Zawar","Madurai","Ranikhet"],"answer":2},{"id":38,"question":"The material for the construction of zinc smelters described in ancient texts is","options":["Refractory Clay","Iron ore dust","Rice husk","All of the above"],"answer":4},{"id":39,"question":"Production of Zinc from ZNS involves","options":["Roasting of the ore","Smelting of the ore","Both A & B.","None of A and B"],"answer":3},{"id":40,"question":"Cow dung was used to absorb","options":["Base metals","Nonferrous metals","Silver or Copper","None of the above"],"answer":1},{"id":41,"question":"Zinc smelters were built of","options":["Cow dung","Wood charcoal","Limestone","None of the above"],"answer":4},{"id":42,"question":"The process of distillation was known for water, wine and mercury. This process is described in","options":["Rigveda","Yajurveda","Samaveda","Atharvana veda"],"answer":2},{"id":43,"question":"The name of cinnabar in Sanskrit is","options":["Raja rasa","Rasa sindhura","Rasamla","Hingula"],"answer":4},{"id":44,"question":"For medicinal purposes, Yajurveda describes the use of distillation for the purification of","options":["Water","Wine","Mercury","All of the above"],"answer":3},{"id":45,"question":"The ancient method for the recovery of copper from Chalcopyrite in India, the mineral was roasted at ----------  temperature, but recovery was effected at ----------   temperature.","options":["900, 1200 °C","550, 900°C","1200 °C, 1500°C","None of the above"],"answer":4},{"id":46,"question":"According to Buddism suffering comes from","options":["Anger","Cruelty","Desire","All of the above"],"answer":3},{"id":47,"question":"In Dvaita system salvation is obtanied by","options":["Knowledge","Good Humans","Intensity of Devotion","Gods Blessings"],"answer":4},{"id":48,"question":"In Advaita System Maya envelops","options":["God","Jivatmas","None of them","Both of them"],"answer":4},{"id":49,"question":"Which of the following gem is made of only one element and not a compound","options":["Emerald","Ruby","Diamond","Sapphire"],"answer":3},{"id":50,"question":"Treatment of a particular disease with the help of a gemstone is known as ____","options":["Gemopathy","Homeopathy","Allopathy","Telepathy"],"answer":1},{"id":51,"question":"According to vedic astrology, which gem stone is not Navarathna","options":["Yellow Sapphire (Manjapushyaragam)","Chrysoberyl cat's eye (Vaiduryam)","Emerald (Marathakam)","Quartz (Spatika)"],"answer":4},{"id":52,"question":"Ruby is known as the  _______ of  Precious Stones","options":["King","Queen","God","Godess"],"answer":1},{"id":53,"question":"Hardness in gemstones refers to _____","options":["Its Resistance to Scratching","Its Durability","Its position on the Moh's scale","Its ability to break along planar surfaces"],"answer":1},{"id":54,"question":"____ gem mineral is hardest on Earth","options":["Ruby","Emerald","Sapphire","Diamond"],"answer":4},{"id":55,"question":"The gem stones which are prepared / created in the laboratory, but shares a natural stone's physical, chemical and optical qualities are called ___","options":["Genuine Gemstones","Synthetic gemstones","Imitation gemstones","None of the above"],"answer":2},{"id":56,"question":"The gem stone which is not a mineral is ____","options":["Pearl","Ruby","Emerald","Sapphire"],"answer":1},{"id":57,"question":"The 4C's used for determining the value of Gemstone are ___","options":["Carat, clarity, color, and cut.","Composition, Cleavage, carat, cut","Clarity, cleavage, cut and colour","Colour, composition, clarity, cut"],"answer":1},{"id":58,"question":"Fluorescence of a gem in ultraviolet light is a result of ___","options":["The emission of ultraviolet light.","Dispersion.","The absorption of visible light.","The absorption of ultraviolet light and the emission of visible light."],"answer":4},{"id":59,"question":"Aryabhata's contribution to trigonometry includes the development of ________","options":["Logarithm tables","Sine tables","Tangent functions","Derivatives"],"answer":2},{"id":60,"question":"The number system used by Bhaskara – I in his works was _______","options":["Roman Numerals","Hindu – Arabic Decimal System","Binary System","Egyptian Numerals"],"answer":2},{"id":61,"question":"Bhaskaracharya's most famous treatise, composed in 1150 AD is _______","options":["Bijaganita","Aryabhatiya","Mahabhaskariya","Siddhanta Siromani"],"answer":4},{"id":62,"question":"Aryabhata studied advanced astronomy and mathematics from _________","options":["Taxila","Nalanda","Ujjain","Pataliputra"],"answer":4},{"id":63,"question":"The primary focus of Mahabhaskariya is ________","options":["Algebra","Arithmetic","Geometry","Mathematical Astronomy"],"answer":4},{"id":64,"question":"Bhaskaracharya's work that focuses on algebra is _______","options":["Lilavati","Bijaganita","Grahaganita","Goldhyaya"],"answer":2},{"id":65,"question":"The section of Aryabhatiya that deals with astronomy is __________.","options":["Leelavati","Khagol-shastra","Grahaganita","Siddhanta Siromani"],"answer":3},{"id":66,"question":"Brahmagupta worked on the solutions to ________","options":["Linear equations only","Exponential equations","Trigonometric equations","Quadratic equations"],"answer":4},{"id":67,"question":"Aryabhata, in his work, calculates the area of triangle by ________","options":["Multiplying the base and height","Using the perpendicular and half-side","Using Heron's formula","Dividing the triangle into two smaller triangles"],"answer":2},{"id":68,"question":"The rule established by Brahmagupta for negative numbers is ________","options":["Multiplying two negatives gives a positive number","Subtracting a negative is undefined","Multiplying two negatives gives a negative number","Adding two negatives gives a positive number"],"answer":1},{"id":69,"question":"Bhaskara – I's representation of numbers in a positional system describes ________.","options":["Floating point notation","Fixed point notation","Place value notation","Polynomial notation"],"answer":3},{"id":70,"question":"Bhaskaracharya's Chakravala method addressed ………………..","options":["Pell's method","Indeterminate quadratic equations","Newton's method","Fractional arithmetic"],"answer":2},{"id":71,"question":"Bhaskaracharya's Lilavati includes problems and solutions designed for _______.","options":["Philosophers","Astronomers","Students and teachers","Merchants and traders"],"answer":3},{"id":72,"question":"Brahmagupta's reason for bodies falling towards earth is ________","options":["Due to divine will","Due to magnetic forces","Due to the rotation of the Earth","Due to the Earth's gravitation attraction"],"answer":4},{"id":73,"question":"Bhaskaracharya mentioned about positive and negative square roots in ________ book.","options":["Lilavati","Bijaganita","Grahaganita","Goladhyaya"],"answer":2},{"id":74,"question":"._______was the term for astronomy in ancient India","options":["Tantra","Jyotisha","Veda","Nakshatra"],"answer":2},{"id":75,"question":"_______Vedic text is one of the earliest sources of celestial observations","options":["Rigveda","Yajurveda","Samaveda","Atharvaveda"],"answer":1},{"id":76,"question":"The term \"Nakshatra\" refer to _______ in Indian astronomy","options":["Planets","Constellations","Lunar Mansions","Eclipses"],"answer":3},{"id":77,"question":"The traditional instrument used for astronomical observations and measuring celestial positions was the ………………..","options":["Yantra","Shanku (Gnomon)","Chakra","Armillary Sphere"],"answer":1},{"id":78,"question":"__________is the purpose of the Panchang in Indian astronomy","options":["To predict eclipses","To calculate auspicious days","To measure latitude","To track planetary distances"],"answer":2},{"id":79,"question":"_________was Aryabhata's contribution to understanding Earth's motion","options":["Proposed a stationary Earth","Proposed Earth rotates on its axis","Developed heliocentric theory","Disproved lunar eclipses"],"answer":2},{"id":80,"question":"__________ancient observatory was constructed by Maharaja Jai Singh II","options":["Aryabhata Observatory","Jantar Mantar","Chandrayaan Observatory","Bhaskara Observatory"],"answer":2},{"id":81,"question":"__________planet was named Budha in Indian astronomy","options":["Jupiter","Mercury","Venus","Mars"],"answer":2},{"id":82,"question":"________was the Indian astronomer to calculate Earth's circumference with remarkable accuracy","options":["Bhaskara II","Brahmagupta","Aryabhata","Varahamihira"],"answer":3},{"id":83,"question":"The Panchanga in traditional astronomy is mainly used for ………………….","options":["Measuring rainfall","Determining auspicious timings","Mapping oceans","Tracking earthquakes"],"answer":2},{"id":84,"question":"UNESCO has recognized India with …………… World Heritage Sites","options":["31","44","60","52"],"answer":2},{"id":85,"question":"What does India's 26 World Heritage Sites highlight?","options":["The scarcity of ancient monuments in India","India's contribution to global heritage","The lack of historical documentation","Exclusive focus on colonial architecture"],"answer":2},{"id":86,"question":"Which feature is attributed to Indian civilization in the text?","options":["Short-lived cultural trends","Influence over 4,500 years","Reliance solely on external influences","Lack of architectural innovation"],"answer":2},{"id":87,"question":"What are some examples of Indian religious architecture?","options":["Palaces and forts","Temples, mosques, gurudwaras, and churches","Gothic cathedrals","Modern skyscrapers"],"answer":2},{"id":88,"question":"Which city is NOT mentioned as having significant historic architecture?","options":["Jaipur","Mumbai","Calcutta","Bangalore"],"answer":4},{"id":89,"question":"What is the earliest evidence of Indian architecture found in?","options":["Gupta Empire","Mughal period","Harappan Civilization","Colonial era"],"answer":3},{"id":90,"question":"What feature characterizes Harappan cities?","options":["Elaborate religious sculptures","Sophisticated town planning","Massive forts","Gothic arches"],"answer":2},{"id":91,"question":"Which architectural styles evolved in the post-Harappan period?","options":["Roman and Gothic","Hindu, Buddhist, and Jain","Indo-Islamic","Victorian"],"answer":2},{"id":92,"question":"What architectural synthesis emerged in medieval India?","options":["Colonial and Gothic","Persian and indigenous styles","Hindu and Harappan","Dravidian and Western styles"],"answer":2},{"id":93,"question":"Which period introduced Western architectural influences to India?","options":["Harappan period","Colonial period","Gupta era","Vedic age"],"answer":2},{"id":94,"question":"What is Bhimbetka known for?","options":["Ancient palaces","Prehistoric rock art","Mughal tombs","Gothic architecture"],"answer":2},{"id":95,"question":"Which religion contributed significantly to the construction of stupas?","options":["Hinduism","Jainism","Buddhism","Islam"],"answer":3},{"id":96,"question":"Which architectural style is evident in colonial-era buildings in India?","options":["Indo-Saracenic","Mughal","Buddhist","Dravidian"],"answer":1},{"id":97,"question":"What distinguishes Indian architecture from other global styles?","options":["Purely indigenous styles","Lack of innovation","A synthesis of indigenous and external influences","Uniformity across regions"],"answer":3},{"id":98,"question":"Domes and minarets are prominent features of ………………. architecture.","options":["Dravidian","Buddhist","Indo-Islamic","Gothic"],"answer":3},{"id":99,"question":"Which ancient Indian text contains detailed knowledge of mechanical devices like pulleys and levers?","options":["Arthashastra","Rigveda","Samudrika Shastra","Yajurveda"],"answer":1},{"id":100,"question":"What was the contribution of the Indian scholar, Bhaskara I, to the field of mechanics?","options":["Development of gear mechanisms","Concepts of motion and force","Detailed study of levers and pulleys","Early mathematical modelling of planetary motions"],"answer":3},{"id":101,"question":"In ancient Indian texts, which mechanical device is mentioned in the context of warfare and is considered a precursor to modern-day robots?","options":["Yantra","Chakram","Karni","Ratha"],"answer":1},{"id":102,"question":"The concept of 'Shastra' in Indian knowledge systems can be best related to which of the following engineering fields?","options":["Electrical Engineering","Civil Engineering","Mechanical Engineering","Software Engineering"],"answer":3},{"id":103,"question":"Which ancient Indian scholar is credited with an early understanding of the principles of hydraulics, especially in relation to water-lifting devices?","options":["Aryabhata","Sushruta","Varahamihira","Brahmagupta"],"answer":4},{"id":104,"question":"Which ancient mechanical device, described in the Indian texts, is akin to modern-day hydraulic pumps?","options":["Archimedean screw","Water wheel (Potters' wheel)","Pulleys and wedges","Pottyam"],"answer":2},{"id":105,"question":"The 'Krisna Yantra' described in ancient texts was an early mechanical system used for which purpose?","options":["Water lifting","Plant irrigation","Solar power generation","Agricultural tools"],"answer":2},{"id":106,"question":"Which ancient Indian device is an example of a self-operating mechanical system that is analogous to a robot?","options":["Jantar Mantar","Surya Yantra","Mechanical clock (Sutradhar)","Karni Yantra"],"answer":3},{"id":107,"question":"Which historical Indian scientist is known for his contributions to the theory of motion and principles of mechanics?","options":["Aryabhata","Bhaskaracharya","Charaka","Panini"],"answer":1},{"id":108,"question":"The concept of 'Automation' in modern robotics can be traced back to which ancient Indian device?","options":["Shaktimaan Yantra","Brahmastra","Vaital Yantra","Chakravyuha"],"answer":3},{"id":109,"question":"Spiritual wisdom and philosophical insights are mainly found in the ……………………..","options":["Mahabharata","Ramayana","Kalpasutras","Upanishads"],"answer":4},{"id":110,"question":"Which Indian mechanical engineering innovation involved the use of water-driven machinery in ancient times for agricultural and other practical purposes?","options":["Water wheel","Windmill","Steam engine","Solar-powered machines"],"answer":1},{"id":111,"question":"In the context of mechanical systems, which of the following ancient Indian texts focused on the creation of advanced war machines and siege engines?","options":["Arthashastra","Manusmriti","Yoga Sutra","Bhagavad Gita"],"answer":1},{"id":112,"question":"Which mechanical concept, integral to modern robotics, was outlined in the ancient Indian treatise 'Sutradhar' (Sanskrit playbook)?","options":["Gear systems","Lever and pulleys","Hydraulic force","Servo-motor action"],"answer":2},{"id":113,"question":"What is the term used in the Indian Knowledge System for self-operating mechanical devices that can perform tasks autonomously, resembling modern robotics?","options":["Yantras","Siddhanta","Karma Vidhya","Jiva Prakriti"],"answer":1},{"id":114,"question":"Which principle, outlined by ancient Indian scholars, forms the basis for understanding motion in robotics?","options":["The Law of Inertia","The Theory of Evolution","The Principle of Levers","The Law of Conservation of Energy"],"answer":3},{"id":115,"question":"In the context of automation and robotics, which machine described in ancient Indian texts is most similar to modern-day mechanical arms used in assembly lines?","options":["Pindra Yantra","Chakravyuha","Brahma Yantra","Nagashastra"],"answer":1}];
+
+const LETTERS = ['A','B','C','D'];
+let questions = [];
+let current = 0;
+let score = 0;
+let answered = false;
+let mode = 'practice';
+let count = 115;
+let results = [];
+let wrongIds = [];
+
+try { wrongIds = JSON.parse(localStorage.getItem('iks_wrong') || '[]'); } catch(e){}
+
+function selectMode(el) {
+  document.querySelectorAll('.mode-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  mode = el.dataset.mode;
+}
+
+function setCount(n, btn) {
+  count = n;
+  document.querySelectorAll('.count-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function startQuiz() {
+  let pool = [...ALL_QUESTIONS];
+  if (mode === 'review') {
+    if (wrongIds.length === 0) {
+      pool = [...ALL_QUESTIONS];
+    } else {
+      pool = ALL_QUESTIONS.filter(q => wrongIds.includes(q.id));
+      if (pool.length === 0) pool = [...ALL_QUESTIONS];
+    }
+  }
+  if (mode === 'random') shuffle(pool);
+  questions = pool.slice(0, Math.min(count, pool.length));
+  current = 0; score = 0; answered = false; results = [];
+  showScreen('quiz-screen');
+  document.getElementById('header-stats').style.display = 'flex';
+  document.getElementById('hdr-total').textContent = questions.length;
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = questions[current];
+  const total = questions.length;
+  answered = false;
+  document.getElementById('q-counter').textContent = `Question ${current+1} of ${total}`;
+  document.getElementById('score-live').textContent = `Score: ${score}`;
+  document.getElementById('hdr-q').textContent = current+1;
+  document.getElementById('hdr-score').textContent = score;
+  document.getElementById('q-badge').textContent = `Q${q.id}`;
+  document.getElementById('q-text').textContent = q.question;
+  document.getElementById('progress-fill').style.width = `${(current/total)*100}%`;
+  document.getElementById('next-btn').style.display = 'none';
+  const fb = document.getElementById('feedback-box');
+  fb.className = 'feedback-box';
+  fb.textContent = '';
+
+  const container = document.getElementById('options-container');
+  container.innerHTML = '';
+  q.options.forEach((opt, i) => {
+    if (!opt) return;
+    const btn = document.createElement('button');
+    btn.className = 'option';
+    btn.innerHTML = `<span class="opt-letter">${LETTERS[i]}</span><span>${opt}</span>`;
+    btn.onclick = () => selectOption(i+1, btn);
+    container.appendChild(btn);
+  });
+}
+
+function selectOption(chosen, btn) {
+  if (answered) return;
+  if (mode === 'exam') {
+    answered = true;
+    results.push({ id: questions[current].id, chosen, correct: questions[current].answer, status: chosen === questions[current].answer ? 'correct' : 'wrong' });
+    if (chosen === questions[current].answer) score++;
+    document.querySelectorAll('.option').forEach(o => o.classList.add('disabled'));
+    document.getElementById('next-btn').style.display = 'inline-block';
+    return;
+  }
+
+  answered = true;
+  const correct = questions[current].answer;
+  const allOpts = document.querySelectorAll('.option');
+  allOpts.forEach(o => o.classList.add('disabled'));
+
+  if (chosen === correct) {
+    btn.classList.add('correct');
+    score++;
+    results.push({ id: questions[current].id, chosen, correct, status: 'correct' });
+    const fb = document.getElementById('feedback-box');
+    fb.className = 'feedback-box correct show';
+    fb.textContent = `✓ Correct! The answer is ${LETTERS[correct-1]}: ${questions[current].options[correct-1]}`;
+  } else {
+    btn.classList.add('wrong');
+    allOpts[correct-1].classList.add('correct');
+    results.push({ id: questions[current].id, chosen, correct, status: 'wrong' });
+    const fb = document.getElementById('feedback-box');
+    fb.className = 'feedback-box wrong show';
+    fb.textContent = `✗ Incorrect. The correct answer is ${LETTERS[correct-1]}: ${questions[current].options[correct-1]}`;
+  }
+
+  document.getElementById('next-btn').style.display = 'inline-block';
+}
+
+function skipQuestion() {
+  results.push({ id: questions[current].id, chosen: null, correct: questions[current].answer, status: 'skip' });
+  nextQuestion(true);
+}
+
+function nextQuestion(skip = false) {
+  if (!skip && !answered && mode !== 'exam') return;
+  current++;
+  if (current >= questions.length) {
+    endQuiz();
+  } else {
+    renderQuestion();
+  }
+}
+
+function endQuiz() {
+  // fill remaining as skipped
+  while (results.length < questions.length) {
+    const q = questions[results.length];
+    results.push({ id: q.id, chosen: null, correct: q.answer, status: 'skip' });
+  }
+  showResults();
+}
+
+function showResults() {
+  showScreen('results-screen');
+  document.getElementById('header-stats').style.display = 'none';
+
+  // In exam mode, reveal answers now
+  if (mode === 'exam') {
+    results.forEach(r => {
+      r.status = r.chosen === null ? 'skip' : (r.chosen === r.correct ? 'correct' : 'wrong');
+    });
+    score = results.filter(r => r.status === 'correct').length;
+  }
+
+  const total = results.length;
+  const correct = results.filter(r => r.status === 'correct').length;
+  const wrong = results.filter(r => r.status === 'wrong').length;
+  const skip = results.filter(r => r.status === 'skip').length;
+  const pct = total > 0 ? Math.round((correct/total)*100) : 0;
+
+  // Save wrong ids
+  const newWrong = results.filter(r => r.status === 'wrong').map(r => r.id);
+  try { localStorage.setItem('iks_wrong', JSON.stringify(newWrong)); } catch(e){}
+
+  document.getElementById('ring-pct').textContent = pct + '%';
+  const circ = 2 * Math.PI * 60;
+  document.getElementById('ring-arc').setAttribute('stroke-dasharray', `${(pct/100)*circ} ${circ}`);
+
+  const emojis = pct >= 80 ? '🎉 Excellent!' : pct >= 60 ? '👍 Good Work!' : pct >= 40 ? '📚 Keep Practising' : '💪 Keep Going!';
+  document.getElementById('result-emoji').textContent = emojis;
+  document.getElementById('result-msg').textContent = `You answered ${correct} out of ${total} questions correctly`;
+  document.getElementById('res-correct').textContent = correct;
+  document.getElementById('res-wrong').textContent = wrong;
+  document.getElementById('res-skip').textContent = skip;
+
+  // Review section
+  const rev = document.getElementById('review-section');
+  rev.innerHTML = '<div class="review-title">Question Review</div>';
+  results.forEach((r, i) => {
+    const q = questions[i];
+    const div = document.createElement('div');
+    div.className = `review-item r-${r.status}`;
+    const icon = r.status === 'correct' ? '✓' : r.status === 'wrong' ? '✗' : '—';
+    div.innerHTML = `
+      <div class="review-q">${icon} Q${q.id}: ${q.question}</div>
+      <div class="review-ans">
+        <span class="ans-correct">✓ ${LETTERS[r.correct-1]}: ${q.options[r.correct-1]}</span>
+        ${r.status === 'wrong' ? `<span class="ans-wrong">✗ You chose: ${LETTERS[r.chosen-1]}: ${q.options[r.chosen-1]}</span>` : ''}
+        ${r.status === 'skip' ? `<span class="ans-skip">Skipped</span>` : ''}
+      </div>`;
+    rev.appendChild(div);
+  });
+}
+
+function goHome() {
+  showScreen('start-screen');
+  document.getElementById('header-stats').style.display = 'none';
+}
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
